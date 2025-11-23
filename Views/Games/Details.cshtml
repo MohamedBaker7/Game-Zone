@@ -1,0 +1,39 @@
+﻿@model Game
+
+@{
+    ViewData["Title"] = "Game Info";
+}
+
+
+
+<form asp-action="Detials">
+    <div class="col-md-9 d-flex justify-content-between border border-primary rounded-3 border-1 mt-5" style="margin: auto;">
+
+        <div class="col-md-6 ms-5 mt-4 d-flex flex-column">
+            <h1 class="text-light fw-bold">@Model.Name</h1>
+            <small class="badge bg-secondary fs-6" style="width: fit-content;">@Model.Category.Name</small>
+            <p class="text-muted fs-6 mt-2 justify-content-between">@Model.Description</p>
+
+            <div class="mt-auto mb-1">
+                @foreach (var gameDevice in Model.Devices)
+                {
+                    <small class="@gameDevice.device.Icon me-1 fs-5"></small>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-3 mt-4 mb-4 me-4">
+            <img class="img-fluid rounded-3" src="@($"{FileSettings.imagesPath}/{Model.Cover}")" alt="@Model.Name" />
+        </div>
+
+    </div>
+</form>
+
+
+
+
+
+
+
+
+

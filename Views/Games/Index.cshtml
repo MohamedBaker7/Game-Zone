@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Game>
+
+@{
+    ViewData["Title"] = "Games";
+}
+
+<a class="btn btn-secondary mt-3 btn-lg" asp-action="Create">
+    <i class="bi bi-plus-circle-dotted"></i>
+    add Game
+</a>
+
+<hr />
+
+@if (Model.Any())
+{
+    <div>
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning col-4 mt-5" role="alert">
+                <a class="alert-link">
+                    No Games found
+                    <i class="bi bi-exclamation"></i>
+                </a>
+            </div>
+        }
+        <table class="table table-bordered border-primary">
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td class="form-control row d-flex justify-content-start align-items-center mb-2 rounded-2 border-1 border-primary" style="margin-left:0px; min-height:137.67px;">
+                            <div class="col-lg-1 me-2 border-1 border-secondary">
+                                <img src="@($"{FileSettings.imagesPath}/{game.Cover}")" alt="@game.Name" style="width:90px;" />
+                            </div>
+
+                            <div class="col-lg-10 d-flex justify-content-between ms-2">
+                                <div>
+                                    <h3 class="text-light">@game.Name</h3>
+                                    <h6 class="text-secondary">@game.Category.Name</h6>
+                                </div>
+                                <div class="mt-4">
+                                    <a class="bi bi-three-dots btn btn-primary ms-2" asp-action="Details" asp-route-Id ="@game.Id"></a>
+                                    <a class="bi bi-pen btn btn-info ms-2" asp-action="Edit" asp-route-Id="@game.Id"></a>
+                                    <a href="javascript:;" class="js-delete bi bi-trash btn btn-danger ms-2" data-id="@game.Id"></a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/games-index.js" asp-append-version="true"></script>
+}
+

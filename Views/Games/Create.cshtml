@@ -1,0 +1,71 @@
+﻿@model GameFormViewModel
+
+@{
+    ViewData["Title"] = "Add Game";
+}
+
+<h5 class="text-lg-start mt-5 mb-5 fs-4">
+    <i class="bi bi-plus-circle-dotted"></i>
+    @(Model.Id > 0 ? "Edit Game" : "Add New Game")
+</h5>
+
+<hr />
+
+
+<form class="row" asp-action="@(Model.Id > 0 ? "Edit" : "Create")" enctype="multipart/form-data">
+    <div class="form col-md-6" style="">
+        <div>
+            <label asp-for="Name" class="form-label mt-4"></label>
+            <input asp-for="Name" type="text" class="form-control" placeholder="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="CategoryId" class="form-label mt-4"></label>
+            <select class="form-select" asp-for="CategoryId" asp-items="Model.Categories">
+                <option></option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="SelectedDevices" class="form-label mt-4"></label>
+            <select class="form-select" asp-for="SelectedDevices" asp-items="Model.Devices" multiple>
+                <option></option>
+            </select>
+            <span asp-validation-for="SelectedDevices" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Description" class="form-label mt-4"></label>
+            <textarea asp-for="Description" class="form-control" rows="4" style="resize: none;"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Cover" class="form-label mt-4"></label>
+            <input asp-for="Cover" type="file" class="form-control"
+                   data-rule-extension="@FileSettings.allowedExtinstions.Replace(".", string.Empty)"
+                   data-msg-extension="Wrong exetnsion, please try with another ext"
+                   data-rule-fileSize="@FileSettings.maxFileSizeInByte"
+                   data-msg-fileSize="@($"Maximum allowed file size is {FileSettings.maxFileSizeInMB}MB.")">
+            <small class="form-text text-muted">Only @(FileSettings.allowedExtinstions) Image Are Allowed and Image Size less than @(FileSettings.maxFileSizeInMB)MB.</small>
+            <span asp-validation-for="Cover" class="text-danger d-block"></span>
+        </div>
+        <div class="mb-4">
+            <button class="btn btn-primary mt-4 me-3" type="submit">Save</button>
+            <button class="btn btn-dark mt-4">Cancel</button>
+        </div>
+    </div>
+    <div class="cover col-md-6 d-flex justify-content-center pt-5">
+        <img class="cover-preview @(Model.Id > 0 ? string.Empty : "d-none")" src=" @(Model.Id > 0 ? $"{FileSettings.imagesPath}/{Model.currentCover}" : string.Empty)" alt="Cover" />
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/fileSize-validator.js" asp-append-version="true"></script>
+    <script src="~/js/game-form.js" asp-append-version="true"></script>
+}
+
+
+
+
+

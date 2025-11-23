@@ -1,0 +1,73 @@
+* {
+    font-family: 'Orbitron', sans-serif;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+
+/*Start Custom Styling*/
+
+:root {
+    --select-list-background-color: #30115e;
+}
+
+.cover-preview {
+    max-height: 500px;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple,
+.select2-container--default .select2-results > .select2-results__options {
+    background-color: var(--select-list-background-color);
+    border: 1px solid var(--select-list-background-color);
+    border-radius: 4px;
+}
+
+
+.swal2-popup {
+    background-color: #30115e;
+}
+
+.swal2-confirm,
+.swal2-cancel {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.swal2-title {
+    color: #FFF;
+}
+
+.swal-title {
+    color: #55f955;
+}
+
+
+
+
+/*End Custom Styling*/
+
