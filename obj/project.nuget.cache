@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "w7yR3FPX+yo=",
+  "dgSpecHash": "SnATi8UCp/o=",
   "success": true,
-  "projectFilePath": "C:\\Projects\\GameZone\\GameZone.csproj",
+  "projectFilePath": "C:\\Github-Projects\\Game-Zone\\GameZone.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mb658\\.nuget\\packages\\automapper\\15.0.1\\automapper.15.0.1.nupkg.sha512",
     "C:\\Users\\mb658\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",

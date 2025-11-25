@@ -1,6 +1,5 @@
 wwwroot\assets\images\games\20d507c2-eae5-42f9-8677-73f69d81ce69.jpeg
 wwwroot\assets\images\games\a3d89a8b-4ba5-4b74-a35b-37df85438e60.jpeg
-wwwroot\assets\images\games\b0ec796b-b0c0-4b98-8583-b219e4e01c34.jpeg
 wwwroot\assets\images\games\ec5536f8-753a-4c40-bcaa-30c78bd66a97.jpeg
 wwwroot\css\bootstrap.min.css
 wwwroot\css\site.css
