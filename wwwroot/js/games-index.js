@@ -33,7 +33,7 @@ $(document).ready(function () {
                         );
 
                         btn.parents('tr').fadeOut();
-                        
+
                     },
                     error: function () {
                         sweetAlert.fire(
@@ -41,13 +41,16 @@ $(document).ready(function () {
                             "Something went wrong",
                             'error'
                         );
-                        
+
                     }
                 });
             }
         });
     });
 });
+
+
+
 
 
 
